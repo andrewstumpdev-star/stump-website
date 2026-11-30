@@ -6,7 +6,7 @@
   z-index: 0;
   min-height: 80vh;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   background: transparent;
   margin-bottom: 0;
 }
@@ -17,7 +17,7 @@
   max-width: var(--max-width);
   width: 100%;
   margin: 0 auto;
-  padding: 80px var(--gutter) 120px;
+  padding: 0 var(--gutter) 120px;
 }
 
 .hero .eyebrow {
