@@ -6,7 +6,7 @@
   z-index: 0;
   min-height: 80vh;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   background: transparent;
   margin-bottom: 0;
 }
@@ -17,7 +17,10 @@
   max-width: var(--max-width);
   width: 100%;
   margin: 0 auto;
-  padding: 0 var(--gutter) 120px;
+  padding: 0 var(--gutter) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero .eyebrow {
@@ -26,22 +29,27 @@
 
 .hero__brand {
   display: flex;
-  align-items: baseline;
-  gap: 0.6em;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   margin: 0 0 22px;
   font-family: var(--manrope);
-  font-size: clamp(30px, 4vw, 54px);
-  font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hero__brand-stump {
   color: var(--charcoal);
+  font-size: clamp(48px, 6.5vw, 92px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .hero__brand-development {
   color: var(--white);
+  font-size: clamp(13px, 1.4vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.42em;
   text-shadow: 0 1px 10px rgba(0,0,0,0.35);
 }
 
@@ -61,6 +69,7 @@
 }
 
 .hero__sub {
+  margin-top: auto;
   font-family: var(--manrope);
   font-weight: 400;
   font-size: 18px;
@@ -483,11 +492,10 @@
   }
 
   .hero__content {
-    padding-bottom: 80px;
+    padding-bottom: 36px;
   }
 
   .hero__brand {
-    font-size: 26px;
     margin-bottom: 18px;
   }
 }
