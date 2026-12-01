@@ -25,6 +25,7 @@
 
 .hero .eyebrow {
   color: rgba(255,255,255,0.80);
+  margin-bottom: 4px;
 }
 
 .hero__brand {
