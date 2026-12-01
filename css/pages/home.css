@@ -37,7 +37,9 @@
    which scales down into the nav as the page scrolls. */
 .hero-mark__svg {
   display: block;
-  width: clamp(260px, 28vw, 400px);
+  /* Sized so the M slot equals the header logo width (46px; 40px on mobile),
+     so the symbol docks in the header at its normal size. */
+  width: calc(var(--hero-mark-m, 46px) * 1382.50726 / 298.30261);
   height: auto;
   overflow: visible;
 }
@@ -499,5 +501,9 @@
 
   .hero__brand {
     margin-bottom: 18px;
+  }
+
+  .hero-mark {
+    --hero-mark-m: 40px; /* matches .site-nav__logo-image on mobile */
   }
 }
