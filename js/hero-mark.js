@@ -15,7 +15,6 @@
   if (!hero || !slot || !logo) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var CHARCOAL = 'brightness(0) invert(' + (27 / 255) + ')'; // #1B1B1B, matches the letters
   var home = null;         // header logo rect with no transform
   var ticking = false;
 
@@ -44,7 +43,7 @@
   function enable() {
     logo.style.transformOrigin = '0 0';
     logo.style.willChange = 'transform';
-    logo.style.filter = CHARCOAL;
+
     hero.classList.add('is-linked');
     measure();
     render();
@@ -57,7 +56,7 @@
     window.removeEventListener('resize', onResize);
     hero.classList.remove('is-linked');
     logo.style.transform = '';
-    logo.style.filter = '';
+
     logo.style.willChange = '';
   }
 

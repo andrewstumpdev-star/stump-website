@@ -1,0 +1,298 @@
+/* ─── Work Page ───────────────────────────────────────────────────────────── */
+
+/* Standard in practice: six alternating image / text blocks */
+.standard__heading {
+  margin-bottom: clamp(48px, 7vw, 96px);
+  max-width: 640px;
+}
+
+.std-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  margin-bottom: clamp(64px, 9vw, 128px);
+}
+
+.std-block:last-child {
+  margin-bottom: 0;
+}
+
+.std-block--flip .std-block__media {
+  order: 2;
+}
+
+.std-block__media {
+  position: relative;
+  margin: 0;
+  background: var(--mist);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.std-block__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.std-block__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ocean-slate);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.std-block__text h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.std-block__text p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--stone);
+  max-width: 440px;
+}
+
+/* Thin annotation lines: a dot on the image, a short line, a small label.
+   --x / --y place the dot; --dx is 1 (label to the right) or -1 (left). */
+.annot {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.annot__pt {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  white-space: nowrap;
+  line-height: 1;
+  transform: translate(calc(var(--dx) * 52px + (var(--dx) - 1) * 50%), -50%);
+  padding: 5px 8px;
+  background: rgba(27, 27, 27, 0.62);
+}
+
+/* the line */
+.annot__pt::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 1px;
+  background: var(--white);
+  box-shadow: 0 0 2px rgba(0,0,0,0.5);
+}
+
+/* the dot */
+.annot__pt::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 2px rgba(27,27,27,0.45);
+}
+
+.annot__pt[style*="--dx:1"]::before  { right: 100%; }
+.annot__pt[style*="--dx:1"]::after   { right: calc(100% + 44px); margin-right: -3.5px; }
+.annot__pt[style*="--dx:-1"]::before { left: 100%; }
+.annot__pt[style*="--dx:-1"]::after  { left: calc(100% + 44px); margin-left: -3.5px; }
+
+/* Follow the Build */
+.journal__intro {
+  max-width: 560px;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.journal__intro h2 {
+  margin-bottom: 16px;
+}
+
+.journal__intro p {
+  font-size: 16px;
+  color: var(--stone);
+  line-height: 1.7;
+}
+
+.journal__feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 40px) clamp(16px, 2vw, 24px);
+}
+
+.journal__entry figure {
+  margin: 0;
+}
+
+.journal__entry img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: var(--white-warm);
+}
+
+.journal__entry time {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean-slate);
+  margin: 14px 0 6px;
+}
+
+.journal__entry figcaption {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+
+.journal__more {
+  margin-top: clamp(40px, 5vw, 56px);
+}
+
+.journal__fallback {
+  color: var(--stone);
+}
+
+/* Completed projects */
+.completed__heading {
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+
+.project {
+  margin-bottom: clamp(64px, 8vw, 112px);
+}
+
+.project:last-child {
+  margin-bottom: 0;
+}
+
+.project__photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(140px, 15vw, 210px);
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.project__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--mist);
+}
+
+.project__photo--lead {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* three-photo card: lead + two stacked */
+.project__photos:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  margin-top: 28px;
+}
+
+.project__text h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.project__place {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  grid-column: 1;
+}
+
+.project__text > p:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--stone);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .journal__feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .std-block {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .std-block--flip .std-block__media {
+    order: initial;
+  }
+
+  .annot__pt {
+    font-size: 9.5px;
+    padding: 4px 6px;
+    transform: translate(calc(var(--dx) * 34px + (var(--dx) - 1) * 50%), -50%);
+  }
+
+  .annot__pt::before { width: 26px; }
+  .annot__pt[style*="--dx:1"]::after  { right: calc(100% + 26px); }
+  .annot__pt[style*="--dx:-1"]::after { left: calc(100% + 26px); }
+
+  .journal__feed {
+    grid-template-columns: 1fr;
+  }
+
+  .project__photos,
+  .project__photos:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+  }
+
+  .project__text {
+    grid-template-columns: 1fr;
+  }
+
+  .project__text > p:last-child {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 16px;
+  }
+}
+
+.journal__more[hidden] {
+  display: none;
+}

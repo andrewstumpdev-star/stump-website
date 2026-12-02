@@ -66,23 +66,31 @@
 
   function mapInquiry(value) {
     const inquiryMap = {
-      intelligence: 'intelligence',
+      // current values
+      'design-build': 'design-build',
+      'remodel-addition': 'remodel-addition',
+      remodel: 'remodel-addition',
+      addition: 'remodel-addition',
+      'property-potential': 'property-potential',
+      permitting: 'permitting',
       partnership: 'partnership',
+      other: 'other',
+      // legacy values from older links
+      'design-build-gc': 'design-build',
+      'permitting-preconstruction': 'permitting',
       'development-partnership': 'partnership',
-      capital: 'capital',
-      'capital-partnership': 'capital',
-      'design-build-gc': 'design-build-gc',
-      'design-build': 'design-build-gc',
-      'permitting-preconstruction': 'permitting-preconstruction',
-      permitting: 'permitting-preconstruction',
-      'site-evaluation': 'site-evaluation',
-      general: 'general',
-      sample: 'intelligence',
-      'stump-report': 'intelligence',
-      'development-brief': 'intelligence',
-      'feasibility-study': 'intelligence',
-      'risk-assessment': 'site-evaluation',
-      'hbu-diagnostic': 'site-evaluation'
+      capital: 'partnership',
+      'capital-partnership': 'partnership',
+      investment: 'partnership',
+      intelligence: 'property-potential',
+      'site-evaluation': 'property-potential',
+      sample: 'property-potential',
+      'stump-report': 'property-potential',
+      'development-brief': 'property-potential',
+      'feasibility-study': 'property-potential',
+      'risk-assessment': 'property-potential',
+      'hbu-diagnostic': 'property-potential',
+      general: 'other'
     };
 
     return inquiryMap[value] || '';

@@ -1,0 +1,93 @@
+{
+  "_note": "Newest first. To add an entry: put a web-size image (max 1600px, no metadata) in /photos/barker-journal/ and add one object at the top of this list. Dates before 2026-11-06 are the dates the photos were added to the site; confirm capture dates.",
+  "entries": [
+    {
+      "date": "2026-11-06",
+      "image": "/photos/barker-journal/2026-11-06-roof-underlayment.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Roof underlayment going on over the sheathed frame.",
+      "alt": "Front of 19 Barker Court with wall sheathing and roof underlayment"
+    },
+    {
+      "date": "2026-11-06",
+      "image": "/photos/barker-journal/2026-11-06-interior-framing.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Exposed roof framing over the main room, with the large opening to the yard.",
+      "alt": "Interior roof framing and large opening at 19 Barker Court"
+    },
+    {
+      "date": "2026-11-06",
+      "image": "/photos/barker-journal/2026-11-06-side-gable.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "The side gable, sheathed and ready for the weather barrier.",
+      "alt": "Side elevation and sheathed gable at 19 Barker Court"
+    },
+    {
+      "date": "2026-11-06",
+      "image": "/photos/barker-journal/2026-11-06-long-room.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Looking down the length of the house on the finished slab.",
+      "alt": "Long interior view with timber framing on the concrete slab"
+    },
+    {
+      "date": "2026-11-06",
+      "image": "/photos/barker-journal/2026-11-06-two-forms.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "The two roof forms, framed and sheathed.",
+      "alt": "Two gabled forms of 19 Barker Court, framed and sheathed"
+    },
+    {
+      "date": "2026-10-16",
+      "image": "/photos/barker-journal/2026-10-16-wall-framing.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "First walls standing on the slab.",
+      "alt": "Wall framing going up on the slab at 19 Barker Court"
+    },
+    {
+      "date": "2026-10-16",
+      "image": "/photos/barker-journal/2026-10-16-slab.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "The mat slab, poured and curing.",
+      "alt": "Poured concrete mat slab at 19 Barker Court"
+    },
+    {
+      "date": "2026-10-16",
+      "image": "/photos/barker-journal/2026-10-16-retaining-wall.webp",
+      "width": 1200,
+      "height": 1600,
+      "caption": "Rebar set for the retaining wall along the slope.",
+      "alt": "Rebar and forms for the retaining wall at 19 Barker Court"
+    },
+    {
+      "date": "2026-08-14",
+      "image": "/photos/barker-journal/2026-08-14-foundation-walls.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Foundation walls in place, before the slab.",
+      "alt": "Concrete foundation walls at 19 Barker Court"
+    },
+    {
+      "date": "2026-08-14",
+      "image": "/photos/barker-journal/2026-08-14-excavation.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Excavation and forms where the house steps down the lot.",
+      "alt": "Excavation and foundation forms on the sloped lot"
+    },
+    {
+      "date": "2026-05-26",
+      "image": "/photos/barker-journal/2026-05-26-groundbreaking.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Groundbreaking.",
+      "alt": "The lot at 19 Barker Court on the day of groundbreaking"
+    }
+  ]
+}
