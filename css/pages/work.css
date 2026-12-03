@@ -1,25 +1,24 @@
 /* ─── Work Page ───────────────────────────────────────────────────────────── */
 
-/* 19 Barker: title, then two small renderings side by side, above the facts */
-.barker__head h2 {
+/* 19 Barker: the two renderings stacked in the project description column,
+   between the title and the facts */
+.barker__intro h2 {
   margin-bottom: 0;
 }
 
 .barker__renderings {
-  margin: clamp(20px, 2.5vw, 28px) 0 clamp(32px, 4vw, 48px);
-  max-width: 760px;
+  margin: clamp(20px, 2.5vw, 28px) 0 clamp(28px, 3.5vw, 40px);
 }
 
 .barker__renderings[hidden] { display: none; }
 
 .barker__renderings-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 12px;
-  align-items: start;
 }
 
-/* Both share one frame shape so the pair's edges line up (the two files
+/* Both share one frame shape so the stack's edges line up (the two files
    differ by about 2% in proportion; object-fit trims that sliver) */
 .barker__renderings img {
   width: 100%;
@@ -28,13 +27,6 @@
   object-fit: cover;
   display: block;
   background: var(--mist);
-}
-
-/* Phones: two-up would be about 165px each, too small to read; stack */
-@media (max-width: 560px) {
-  .barker__renderings-pair {
-    grid-template-columns: 1fr;
-  }
 }
 
 .barker__renderings figcaption {
@@ -54,10 +46,6 @@
   align-items: start;
 }
 
-.barker__intro {
-  position: sticky;
-  top: calc(var(--header-height) + 40px);
-}
 
 .barker__facts {
   list-style: none;
@@ -299,10 +287,6 @@
 @media (max-width: 900px) {
   .barker__layout {
     grid-template-columns: 1fr;
-  }
-
-  .barker__intro {
-    position: static;
   }
 
   .chapter__photos {
