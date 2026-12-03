@@ -1,10 +1,9 @@
 /* ─── Process: continuous line drawing ────────────────────────────────────────
-   The scroll-drawn line traces the Stump symbol from the top down. The outline
-   is drawn as two halves that start together at the top centre, travel down
-   the left and right sides at the same rate, and meet at the bottom centre;
-   the pen never lifts. When they meet, the solid fill fades in so the drawing
-   lands as the logo. Each half is split into six equal segments, one per
-   phase.
+   The scroll-drawn line traces the Stump symbol as one continuous stroke:
+   it starts at the bottom-left corner, runs clockwise (up the left side,
+   across the top, down the right side, back along the base) and closes where
+   it began. When it closes, the solid fill fades in so the drawing lands as
+   the logo. The stroke is split into six equal segments, one per phase.
    - Progress (0 to 1) follows scroll position continuously and is eased
      toward its target every frame, so it never jumps, at any scroll speed.
    - Desktop: the drawing stays centred beside the phases; hovering a phase
