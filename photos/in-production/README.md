@@ -20,4 +20,4 @@ Use capture dates rather than upload or modification dates. Export correctly ori
 
 ## Follow the Build (Work page)
 
-The dated feed on work.html#follow-the-build reads `data/follow-the-build.json`. Images live in `/photos/barker-journal/` (WebP, max 1600px, no metadata). To add an entry, add the image and one object at the top of the JSON `entries` list.
+The build journal on work.html#follow-the-build reads `data/follow-the-build.json`: chapters in build order, each with a `title`, one short `line` and its `photos` in order (captions optional). Images live in `/photos/barker-journal/` (WebP, max 1600px, no metadata). Add new weekly picks to the end of the current phase's photos; when the work moves on, add a new phase and move `"current": true` to it.

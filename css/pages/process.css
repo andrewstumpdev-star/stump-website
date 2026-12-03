@@ -52,7 +52,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
+  gap: 6px 18px;
   counter-reset: ph;
 }
 
@@ -75,137 +75,123 @@
   border-bottom-color: var(--ocean-slate);
 }
 
-/* Cards */
-.phases__lede {
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--stone);
-  margin-bottom: 32px;
-  max-width: 480px;
-}
-
+/* Phases: one structure for all six, separated by a thin rule and space */
 .phase {
-  border-top: 1px solid rgba(27,27,27,0.14);
+  padding: clamp(40px, 5vw, 64px) 0;
+  border-top: 1px solid rgba(27,27,27,0.16);
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-.phase:last-child {
-  border-bottom: 1px solid rgba(27,27,27,0.14);
+.phase:first-child {
+  padding-top: 0;
+  border-top: none;
 }
 
 .phase__head {
-  margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-}
-
-.phase__toggle {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 44px 1fr;
   column-gap: 8px;
-  width: 100%;
-  padding: 28px 0;
-}
-
-.phase__toggle:focus-visible {
-  outline: 2px solid var(--ocean-slate);
-  outline-offset: 4px;
+  margin-bottom: 20px;
 }
 
 .phase__num {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ocean-slate);
-  padding-top: 7px;
+  padding-top: 10px;
   grid-row: span 2;
 }
 
 .phase__name {
   font-family: var(--manrope);
   font-weight: 300;
-  font-size: clamp(26px, 2.6vw, 32px);
+  font-size: clamp(28px, 2.8vw, 36px);
   color: var(--charcoal);
   line-height: 1.2;
+  margin: 0;
+  transition: color 0.25s var(--ease);
 }
 
 .phase__q {
-  font-family: var(--manrope);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--stone);
   margin-top: 6px;
 }
 
-.phase.is-active .phase__name,
-.phase__toggle:hover .phase__name {
+.phase.is-active .phase__name {
   color: var(--ocean-slate);
 }
 
 .phase__body {
-  padding: 0 0 36px 48px;
+  padding-left: 52px;
 }
 
 .phase__body > p {
   font-size: 16px;
   line-height: 1.75;
   color: var(--charcoal);
-  margin-bottom: 18px;
   max-width: 560px;
 }
 
-.phase__receive span,
-.phase__carry span {
-  display: block;
+.phase__tools {
+  margin-top: 24px;
+}
+
+.phase__tools-label {
   font-family: var(--mono);
   font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stone);
-  margin-bottom: 4px;
+  margin: 0 0 12px;
 }
 
-.phase__body > .phase__carry {
-  font-size: 14px;
-  color: var(--stone);
-  margin: 24px 0 0;
-  padding-top: 16px;
-  border-top: 1px dashed rgba(27,27,27,0.18);
+.tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.phase__carry span {
-  display: inline;
-  margin-right: 6px;
-}
-
-/* Collapsed state (only when JS is running; without JS every card stays open) */
-.js-phases .phase:not(.is-open) .phase__body {
-  display: none;
+.tool-list li {
+  font-size: 13.5px;
+  color: var(--charcoal);
+  background: var(--white);
+  border: 1px solid rgba(27,27,27,0.1);
+  padding: 7px 12px;
 }
 
 /* Property assessments inside phase 1 */
 .assess {
   display: grid;
-  gap: 12px;
-  margin: 8px 0 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+  align-items: start;
+}
+
+.assess__card:has(.assess__details[open]) {
+  grid-column: 1 / -1;
 }
 
 .assess__card {
   background: var(--white);
-  border-left: 3px solid var(--ocean-slate);
-  padding: 20px 24px;
+  border-top: 2px solid var(--ocean-slate);
+  padding: 14px 16px;
 }
 
 .assess__card h3 {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 500;
   margin-bottom: 6px;
 }
 
 .assess__card > p {
-  font-size: 14.5px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--stone);
 }
 
@@ -315,7 +301,11 @@
     padding-left: 0;
   }
 
-  .phase__toggle {
-    grid-template-columns: 32px 1fr;
+  .phase__head {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .assess {
+    grid-template-columns: 1fr;
   }
 }

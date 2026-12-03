@@ -1,80 +1,56 @@
 /* ─── Follow the Build ────────────────────────────────────────────────────────
-   Renders the dated photo feed on the Work page from data/follow-the-build.json
-   (newest first). Shows the latest few; "Show earlier" reveals the rest.
-   To add an entry, add one image to /photos/barker-journal/ and one object at
-   the top of the JSON list. */
+   Renders the Work page build journal from data/follow-the-build.json:
+   chapters in build order, each with a title, one short line and its photos
+   in order. New weekly photo picks go at the end of the current phase. */
 
 (function () {
   'use strict';
 
-  var feed = document.querySelector('.journal__feed');
-  if (!feed) return;
-  var more = document.querySelector('.journal__more');
-  var step = parseInt(feed.getAttribute('data-show'), 10) || 6;
-  var entries = [];
-  var shown = 0;
+  var root = document.querySelector('.journal__phases');
+  if (!root) return;
 
-  function formatDate(iso) {
-    var p = iso.split('-');
-    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
   }
 
-  function item(e) {
-    var li = document.createElement('li');
-    li.className = 'journal__entry';
-    var fig = document.createElement('figure');
-    var img = document.createElement('img');
-    img.src = e.image;
-    img.alt = e.alt || '';
-    img.loading = 'lazy';
-    if (e.width) img.width = e.width;
-    if (e.height) img.height = e.height;
-    var t = document.createElement('time');
-    t.dateTime = e.date;
-    t.textContent = formatDate(e.date);
-    var cap = document.createElement('figcaption');
-    cap.textContent = e.caption || '';
-    fig.appendChild(img);
-    fig.appendChild(t);
-    fig.appendChild(cap);
-    li.appendChild(fig);
-    return li;
-  }
+  function chapter(ph, i) {
+    var sec = el('section', 'chapter' + (ph.current ? ' chapter--current' : ''));
+    var head = el('div', 'chapter__head');
+    head.appendChild(el('span', 'chapter__num', String(i + 1).padStart(2, '0')));
+    var t = el('h3', 'chapter__title', ph.title);
+    if (ph.current) t.appendChild(el('span', 'chapter__now', 'Now'));
+    head.appendChild(t);
+    if (ph.line) head.appendChild(el('p', 'chapter__line', ph.line));
+    sec.appendChild(head);
 
-  function showMore() {
-    var next = entries.slice(shown, shown + step);
-    var first = null;
-    next.forEach(function (e) {
-      var li = item(e);
-      if (!first) first = li;
-      feed.appendChild(li);
+    var list = el('ol', 'chapter__photos');
+    (ph.photos || []).forEach(function (p) {
+      var li = el('li');
+      var fig = el('figure');
+      var img = el('img');
+      img.src = p.image;
+      img.alt = p.alt || '';
+      img.loading = 'lazy';
+      if (p.width) img.width = p.width;
+      if (p.height) img.height = p.height;
+      fig.appendChild(img);
+      if (p.caption) fig.appendChild(el('figcaption', '', p.caption));
+      li.appendChild(fig);
+      list.appendChild(li);
     });
-    shown += next.length;
-    if (more) more.hidden = shown >= entries.length;
-    return first;
+    sec.appendChild(list);
+    return sec;
   }
 
-  fetch(feed.getAttribute('data-src'))
+  fetch(root.getAttribute('data-src'))
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      entries = (data.entries || []).slice().sort(function (a, b) {
-        return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
-      });
-      showMore();
-      if (more) {
-        more.addEventListener('click', function () {
-          var first = showMore();
-          if (first) {
-            var img = first.querySelector('img');
-            if (img) img.setAttribute('tabindex', '-1');
-            first.setAttribute('tabindex', '-1');
-            first.focus({ preventScroll: true });
-          }
-        });
-      }
+      (data.phases || []).forEach(function (ph, i) { root.appendChild(chapter(ph, i)); });
     })
     .catch(function () {
-      feed.insertAdjacentHTML('afterend', '<p class="journal__fallback">Build photos are not available right now.</p>');
+      root.appendChild(el('p', 'journal__fallback', 'Build photos are not available right now.'));
     });
 })();

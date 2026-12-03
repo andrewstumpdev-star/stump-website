@@ -1,12 +1,14 @@
 /* ─── Process: continuous line drawing ────────────────────────────────────────
-   One SVG path draws a house as the visitor scrolls. The five .sketch__break
-   circles mark where each phase's part of the line ends, so a new drawing can
-   replace the path without code changes.
-   - Desktop: the line follows the phase cards as they pass; hovering a phase
-     name highlights its part of the line and opens its card.
-   - Phones: the drawing sits above the cards and draws as it scrolls past;
-     each card opens as it scrolls into view, or on tap.
-   - Reduced motion or no JS: finished drawing, every card open. */
+   One SVG path (never crossing itself) draws the ground, a tree and the house
+   forms as the visitor scrolls. Six .sketch__break circles mark where each
+   phase's part of the line ends, so a new drawing can replace the path
+   without code changes.
+   - The stroke follows scroll position continuously and is eased toward its
+     target every frame, so it never jumps, at any scroll speed.
+   - Desktop: the drawing stays beside the phases; hovering a phase name
+     highlights its part of the line.
+   - Phones: the drawing sits above the phases and draws as it scrolls past.
+   - Reduced motion or no JS: the finished drawing. */
 
 (function () {
   'use strict';
@@ -21,20 +23,18 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 901px)');
   var total = line.getTotalLength();
-  var ticking = false;
 
   // Length along the path at each break point (nearest sample to the marker)
   function breakLengths() {
     var marks = Array.prototype.slice.call(sketch.querySelectorAll('.sketch__break'));
-    var step = 1, out = [], from = 0;
+    var out = [], from = 0;
     marks.forEach(function (m) {
       var x = +m.getAttribute('cx'), y = +m.getAttribute('cy');
       var best = from, bestD = Infinity;
-      for (var l = from; l <= total; l += step) {
+      for (var l = from; l <= total; l += 1) {
         var p = line.getPointAtLength(l);
         var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
         if (d < bestD) { bestD = d; best = l; }
-        if (bestD < 0.25 && d > 64) break; // found it and moved on
       }
       out.push(best);
       from = best;
@@ -46,7 +46,7 @@
   var ends = breakLengths();
   function segStart(i) { return i === 0 ? 0 : ends[i - 1]; }
 
-  // Highlight copy of the line
+  // Highlight copy of the line, for hovering a phase name
   var hl = line.cloneNode(false);
   hl.setAttribute('class', 'sketch__hl');
   line.parentNode.insertBefore(hl, line.nextSibling);
@@ -58,100 +58,86 @@
     sketch.classList.add('is-highlighting');
   }
 
-  function setOpen(card, open) {
-    card.classList.toggle('is-open', open);
-    var b = card.querySelector('.phase__toggle');
-    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
   function setActive(i) {
     cards.forEach(function (c, k) { c.classList.toggle('is-active', k === i); });
     labels.forEach(function (a, k) { a.classList.toggle('is-active', k === i); });
   }
 
-  // How much of the line to show, from scroll position
-  function drawnLength() {
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  // Where the stroke should be, from scroll position (continuous, no steps)
+  function target() {
     var vh = window.innerHeight;
     if (!wide.matches) {
-      // Drawing sits above the cards: finish it as it scrolls up the screen
       var r = sketch.getBoundingClientRect();
-      var t = (vh * 0.9 - r.top) / (r.height + vh * 0.3);
-      return Math.max(0, Math.min(1, t)) * total;
+      return clamp01((vh * 0.9 - r.top) / (r.height + vh * 0.3)) * total;
     }
     var anchor = vh * 0.55;
+    var first = cards[0].getBoundingClientRect();
+    if (anchor <= first.top) return 0;
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i].getBoundingClientRect();
-      if (anchor < c.top) return segStart(i);
-      if (anchor <= c.bottom) {
-        var f = (anchor - c.top) / Math.max(1, c.height);
+      var bottom = i < cards.length - 1 ? cards[i + 1].getBoundingClientRect().top : c.bottom;
+      if (anchor < bottom) {
+        var f = clamp01((anchor - c.top) / Math.max(1, bottom - c.top));
         return segStart(i) + f * (ends[i] - segStart(i));
       }
     }
     return total;
   }
 
-  function render() {
-    ticking = false;
-    var len = drawnLength();
-    line.style.strokeDashoffset = String(total - len);
+  var current = 0, running = false, lastActive = -2;
+
+  function frame() {
+    var t = target();
+    var diff = t - current;
+    current += diff * 0.14;                 // ease toward the target
+    if (Math.abs(diff) < 0.4) current = t;
+    line.style.strokeDashoffset = String(total - current);
+
     var idx = -1;
-    for (var i = 0; i < ends.length; i++) { if (len > segStart(i) + 0.5) idx = i; }
-    setActive(idx);
+    for (var i = 0; i < ends.length; i++) { if (current > segStart(i) + 0.5) idx = i; }
+    if (idx !== lastActive) { setActive(idx); lastActive = idx; }
+
+    if (current !== t) window.requestAnimationFrame(frame);
+    else running = false;
   }
 
   function request() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(render); }
+    if (!running) { running = true; window.requestAnimationFrame(frame); }
   }
-
-  var io = null;
 
   function enable() {
     document.documentElement.classList.add('js-phases');
     line.style.strokeDasharray = total + ' ' + total;
-    // Cards start closed and open as they come into view (or on tap/hover)
-    cards.forEach(function (c) { setOpen(c, false); });
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) setOpen(en.target, true); });
-      }, { rootMargin: '0px 0px -35% 0px' });
-      cards.forEach(function (c) { io.observe(c); });
-    } else {
-      cards.forEach(function (c) { setOpen(c, true); });
-    }
+    current = target();                     // start where the page already is
+    line.style.strokeDashoffset = String(total - current);
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
-    render();
+    request();
   }
 
   function disable() {
     document.documentElement.classList.remove('js-phases');
     line.style.strokeDasharray = '';
     line.style.strokeDashoffset = '';
-    if (io) { io.disconnect(); io = null; }
-    cards.forEach(function (c) { setOpen(c, true); });
     setActive(-1);
+    lastActive = -2;
     window.removeEventListener('scroll', request);
     window.removeEventListener('resize', request);
   }
 
-  // Tap / click a card header to open or close it
-  cards.forEach(function (card, i) {
-    var b = card.querySelector('.phase__toggle');
-    b.addEventListener('click', function () { setOpen(card, !card.classList.contains('is-open')); });
-    b.addEventListener('mouseenter', function () { highlight(i); });
-    b.addEventListener('mouseleave', function () { highlight(-1); });
-    b.addEventListener('focus', function () { highlight(i); });
-    b.addEventListener('blur', function () { highlight(-1); });
-  });
-
-  // Hover a phase name by the drawing: highlight its part and open its card
   labels.forEach(function (a, i) {
-    function on() { highlight(i); if (cards[i]) setOpen(cards[i], true); }
-    a.addEventListener('mouseenter', on);
-    a.addEventListener('focus', on);
+    a.addEventListener('mouseenter', function () { highlight(i); });
+    a.addEventListener('focus', function () { highlight(i); });
     a.addEventListener('mouseleave', function () { highlight(-1); });
     a.addEventListener('blur', function () { highlight(-1); });
-    a.addEventListener('click', function () { if (cards[i]) setOpen(cards[i], true); });
+  });
+  cards.forEach(function (c, i) {
+    var h = c.querySelector('.phase__head');
+    if (!h) return;
+    h.addEventListener('mouseenter', function () { highlight(i); });
+    h.addEventListener('mouseleave', function () { highlight(-1); });
   });
 
   function start() { if (reduce.matches) disable(); else enable(); }
