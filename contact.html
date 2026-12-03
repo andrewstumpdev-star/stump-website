@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Stump Development &middot; Santa Cruz</title>
-  <meta name="description" content="Start a conversation with Stump Development about site evaluation, development partnerships, capital partnerships, or development intelligence in Santa Cruz County.">
+  <meta name="description" content="Tell Stump Development about your property or project in Santa Cruz County: a new home, a remodel, permitting or a question about what your property allows.">
   <meta property="og:title" content="Contact | Stump Development">
-  <meta property="og:description" content="Start a conversation with Stump Development about property, partnership, and development intelligence inquiries.">
+  <meta property="og:description" content="Tell us about your property or project. We'll get back to you with a clear next step.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stumpdevelopment.com/contact.html">
   <meta property="og:image" content="https://stumpdevelopment.com/assets/images/stump-og-v10.png">
@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Noto+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css?v=41">
-  <link rel="stylesheet" href="css/base.css?v=40">
-  <link rel="stylesheet" href="css/nav.css?v=44">
-  <link rel="stylesheet" href="css/footer.css?v=40">
+  <link rel="stylesheet" href="css/base.css?v=42">
+  <link rel="stylesheet" href="css/nav.css?v=45">
+  <link rel="stylesheet" href="css/footer.css?v=41">
   <link rel="stylesheet" href="css/pages/contact.css?v=40">
 
   <!-- LocalBusiness structured data -->
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Stump Development LLC",
-    "description": "Residential development company and intelligence practice serving Santa Cruz County.",
+    "description": "Residential design, development and construction in Santa Cruz County.",
     "url": "https://stumpdevelopment.com",
     "email": "officestumpdev@gmail.com",
     "address": {
@@ -49,29 +49,29 @@
 
   <!-- --- Navigation ------------------------------------------------------ -->
   <header class="site-header">
-  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
       <a href="index.html" class="site-nav__logo" aria-label="Stump Development &mdash; Home">
         <img class="site-nav__logo-image" src="/assets/logos/v10/STUMP-Symbol-Charcoal.svg" alt="" width="298" height="309">
       </a>
       <ul class="site-nav__links">
-        <li><a href="development.html">Development</a></li>
-        <li><a href="property-analysis.html">Intelligence</a></li>
-        <li><a href="philosophy.html">Philosophy</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="studio.html">Studio</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
       <button class="site-nav__hamburger" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-  </nav>
+    </nav>
 
-  <div class="site-nav__mobile-panel" aria-label="Mobile navigation">
-    <ul>
-      <li><a href="development.html">Development</a></li>
-      <li><a href="property-analysis.html">Intelligence</a></li>
-      <li><a href="philosophy.html">Philosophy</a></li>
-      <li><a href="contact.html" aria-current="page">Contact</a></li>
-    </ul>
-  </div>
+    <div class="site-nav__mobile-panel" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </div>
   </header>
 
   <main>
@@ -96,10 +96,9 @@
           <!-- Form -->
           <div class="fade-in">
             <p class="contact-intro">
-              Tell us what you are trying to move forward - a property, a
-              development idea, a permit path, a construction project, or an
-              investment partnership. If the project fits our model, we'll follow
-              up with the best next step.
+              Tell us about your property or project, whether it's an idea, a
+              remodel, a new home or a question about what's possible. We'll get
+              back to you with a clear next step.
             </p>
             <form
               id="contact-form"
@@ -150,38 +149,37 @@
               <div class="form-group">
                 <label class="form-label" for="service">I'm interested in</label>
                 <select class="form-select" id="service" name="service">
-                  <option value="" disabled selected>Select an inquiry type</option>
-                  <option value="site-evaluation">Property / Site Evaluation</option>
-                  <option value="partnership">Development Partnership</option>
-                  <option value="capital">Capital Partnership</option>
-                  <option value="design-build-gc">Design-Build / General Contracting</option>
-                  <option value="permitting-preconstruction">Permitting / Preconstruction Support</option>
-                  <option value="intelligence">Development Intelligence Report</option>
-                  <option value="general">General Inquiry</option>
+                  <option value="" disabled selected>Select one</option>
+                  <option value="design-build">Designing and building a project</option>
+                  <option value="remodel-addition">A remodel or addition</option>
+                  <option value="property-potential">Understanding what my property allows</option>
+                  <option value="permitting">Permitting help</option>
+                  <option value="partnership">A partnership or investment</option>
+                  <option value="other">Something else</option>
                 </select>
               </div>
 
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
 
               <div class="form-group">
-                <label class="form-label" for="property">Property Address or APN <span>(optional)</span></label>
+                <label class="form-label" for="property">Property address <span>(optional)</span></label>
                 <input
                   class="form-input"
                   type="text"
                   id="property"
                   name="property"
-                  placeholder="123 Example St, Santa Cruz, CA or APN 000-000-00"
+                  placeholder="123 Example St, Santa Cruz"
                 >
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="message">Brief description of your situation <span>(optional)</span></label>
+                <label class="form-label" for="message">Message <span>(optional)</span></label>
                 <textarea
                   class="form-textarea"
                   id="message"
                   name="message"
                   rows="5"
-                  placeholder="Tell us about your property, investment goals, or what you're trying to figure out."
+                  placeholder="Tell us what you have in mind."
                 ></textarea>
               </div>
 
@@ -224,6 +222,12 @@
       <div class="site-footer__logo">
         <img class="site-footer__logo-image" src="/assets/logos/v10/STUMP-Primary-Reversed.svg" alt="Stump Development" width="1383" height="476">
       </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a href="work.html">Work</a>
+        <a href="process.html">Process</a>
+        <a href="studio.html">Studio</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
       <hr class="site-footer__divider">
       <div class="site-footer__bottom">
         <div class="site-footer__left">
@@ -242,10 +246,3 @@
   <script src="js/form.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-

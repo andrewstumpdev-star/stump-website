@@ -28,6 +28,11 @@
 /* ─── Logo lockup ──────────────────────────────────────────────────────────── */
 
 .site-nav__logo {
+  /* The logo sits where the "M" lands in the full STUMP lockup (the spot it
+     docks to on the homepage), so it is in the same place on every page.
+     841.69 / 298.30 = distance from the lockup's left edge to the M, in M widths. */
+  --nav-logo-w: 46px;
+  margin-left: calc(var(--nav-logo-w) * 841.69 / 298.30);
   display: flex;
   align-items: center;
   text-decoration: none;
@@ -35,10 +40,11 @@
 }
 
 .site-nav__logo-image {
-  width: 46px;
+  width: var(--nav-logo-w);
   height: auto;
   display: block;
-  filter: brightness(0) invert(1);
+  /* Charcoal #1B1B1B, the same as the homepage lockup letters */
+  filter: brightness(0) invert(0.10588);
 }
 
 /* ─── Nav links ────────────────────────────────────────────────────────────── */
@@ -163,11 +169,8 @@
   }
 
   .site-nav__logo {
+    --nav-logo-w: 40px;
     min-width: 0;
-  }
-
-  .site-nav__logo-image {
-    width: 40px;
   }
 
   .site-nav__links {

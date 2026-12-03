@@ -1,14 +1,12 @@
 {
   "redirects": [
-    {
-      "source": "/advisory.html",
-      "destination": "/property-analysis.html",
-      "permanent": true
-    },
-    {
-      "source": "/intelligence.html",
-      "destination": "/property-analysis.html",
-      "permanent": true
-    }
+    { "source": "/development.html", "destination": "/work.html", "permanent": true },
+    { "source": "/development", "destination": "/work.html", "permanent": true },
+    { "source": "/property-analysis.html", "destination": "/process.html", "permanent": true },
+    { "source": "/property-analysis", "destination": "/process.html", "permanent": true },
+    { "source": "/intelligence.html", "destination": "/process.html", "permanent": true },
+    { "source": "/advisory.html", "destination": "/process.html", "permanent": true },
+    { "source": "/philosophy.html", "destination": "/studio.html", "permanent": true },
+    { "source": "/philosophy", "destination": "/studio.html", "permanent": true }
   ]
 }

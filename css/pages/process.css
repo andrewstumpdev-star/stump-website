@@ -1,0 +1,341 @@
+/* ─── Process Page ────────────────────────────────────────────────────────── */
+
+.phases__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+/* The drawing column stays in view while the cards scroll past, centred
+   vertically in the visible area beside them and horizontally in its column */
+.phases__drawing {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.sketch {
+  width: 100%;
+  max-width: 280px;
+}
+
+.sketch__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Default (reduced motion / no JS): the finished solid symbol */
+.sketch__fill {
+  fill: var(--charcoal);
+  stroke: none;
+  fill-opacity: 1;
+  transition: fill-opacity 0.6s var(--ease);
+}
+
+.sketch__line {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Highlight copies of the two halves (added by JS) for the hovered phase */
+.sketch__hl {
+  fill: none;
+  stroke: var(--ocean-slate);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+/* While drawing: outline only; the fill fades in once the line completes */
+.js-phases .sketch__fill { fill-opacity: 0; }
+.js-phases .sketch.is-complete .sketch__fill { fill-opacity: 1; }
+
+.sketch.is-highlighting .sketch__line,
+.sketch.is-highlighting .sketch__fill { opacity: 0.35; transition: opacity 0.25s var(--ease); }
+.sketch.is-highlighting .sketch__hl { opacity: 1; }
+
+/* Phase names under the drawing */
+.sketch__labels {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  counter-reset: ph;
+}
+
+.sketch__labels a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.sketch__labels a:hover,
+.sketch__labels a:focus-visible,
+.sketch__labels a.is-active {
+  color: var(--charcoal);
+  border-bottom-color: var(--ocean-slate);
+}
+
+/* Phases: one structure for all six, separated by a thin rule and space */
+.phase {
+  padding: clamp(40px, 5vw, 64px) 0;
+  border-top: 1px solid rgba(27,27,27,0.16);
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.phase:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.phase__head {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 8px;
+  margin-bottom: 20px;
+}
+
+.phase__num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ocean-slate);
+  padding-top: 10px;
+  grid-row: span 2;
+}
+
+.phase__name {
+  font-family: var(--manrope);
+  font-weight: 300;
+  font-size: clamp(28px, 2.8vw, 36px);
+  color: var(--charcoal);
+  line-height: 1.2;
+  margin: 0;
+  transition: color 0.25s var(--ease);
+}
+
+.phase__q {
+  font-size: 16px;
+  color: var(--stone);
+  margin-top: 6px;
+}
+
+.phase.is-active .phase__name {
+  color: var(--ocean-slate);
+}
+
+.phase__body {
+  padding-left: 52px;
+}
+
+.phase__body > p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--charcoal);
+  max-width: 560px;
+}
+
+.phase__tools {
+  margin-top: 24px;
+}
+
+.phase__tools-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin: 0 0 12px;
+}
+
+.tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-list li {
+  font-size: 13.5px;
+  color: var(--charcoal);
+  background: var(--white);
+  border: 1px solid rgba(27,27,27,0.1);
+  padding: 7px 12px;
+}
+
+/* Property assessments inside phase 1 */
+.assess {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+  align-items: start;
+}
+
+.assess__card:has(.assess__details[open]) {
+  grid-column: 1 / -1;
+}
+
+.assess__card {
+  background: var(--white);
+  border-top: 2px solid var(--ocean-slate);
+  padding: 14px 16px;
+}
+
+.assess__card h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.assess__card > p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--stone);
+}
+
+.assess__details {
+  margin-top: 10px;
+}
+
+.assess__details summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean-slate);
+  list-style: none;
+}
+
+.assess__details summary::-webkit-details-marker { display: none; }
+.assess__details summary::after { content: ' +'; }
+.assess__details[open] summary::after { content: ' \2013'; }
+
+.assess__more {
+  padding-top: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--charcoal);
+}
+
+.assess__more p { margin-bottom: 12px; }
+.assess__more .assess__q { font-style: italic; color: var(--stone); }
+
+.assess__more h4 {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin: 16px 0 8px;
+}
+
+.assess__more ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.assess__more li { margin-bottom: 4px; }
+
+.phase__link,
+.trust__link {
+  font-family: var(--manrope);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--charcoal);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ember);
+  padding-bottom: 2px;
+}
+
+.phase__link:hover,
+.trust__link:hover { color: var(--ember); }
+
+/* Trust + partnership */
+.trust__layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.trust__lead {
+  font-family: var(--manrope);
+  font-weight: 300;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.45;
+  color: var(--charcoal);
+}
+
+.trust__item p:not(.trust__lead) {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--stone);
+  margin-bottom: 24px;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .phases__layout,
+  .trust__layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Phones and narrow tablets: the drawing stacks above the cards */
+  .phases__drawing {
+    position: static;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  .sketch {
+    max-width: 200px;
+  }
+
+  .sketch__svg {
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .phase__body {
+    padding-left: 0;
+  }
+
+  .phase__head {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .assess {
+    grid-template-columns: 1fr;
+  }
+}

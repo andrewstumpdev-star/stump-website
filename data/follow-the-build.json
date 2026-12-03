@@ -1,0 +1,103 @@
+{
+  "_note": "Chapters in build order. Add new weekly photo picks to the end of the current phase's photos (web-size WebP, max 1600px, no metadata, in /photos/barker-journal/). Start a new phase object when the work moves on, and move \"current\": true to it. Use only phases that have real photos.",
+  "phases": [
+    {
+      "title": "Grading",
+      "line": "Clearing the lot and cutting into the slope.",
+      "photos": [
+        {
+          "image": "/photos/barker-journal/2026-05-26-groundbreaking.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "The lot at 19 Barker Court on the day of groundbreaking",
+          "caption": "Groundbreaking"
+        },
+        {
+          "image": "/photos/barker-journal/2026-08-14-excavation.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Excavation and forms where the house steps down the lot",
+          "caption": "Excavation"
+        }
+      ]
+    },
+    {
+      "title": "Foundation",
+      "line": "The retaining walls and mat slab that anchor the house to the hillside.",
+      "photos": [
+        {
+          "image": "/photos/barker-journal/2026-08-14-foundation-walls.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Concrete foundation walls at 19 Barker Court",
+          "caption": "Foundation walls"
+        },
+        {
+          "image": "/photos/barker-journal/2026-10-16-retaining-wall.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Rebar and forms for the retaining wall at 19 Barker Court",
+          "caption": "Retaining wall"
+        },
+        {
+          "image": "/photos/barker-journal/2026-10-16-slab.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Poured concrete mat slab at 19 Barker Court",
+          "caption": "Mat slab"
+        }
+      ]
+    },
+    {
+      "title": "Framing",
+      "line": "Walls and scissor trusses rise from the slab.",
+      "photos": [
+        {
+          "image": "/photos/barker-journal/2026-10-16-wall-framing.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Wall framing going up on the slab at 19 Barker Court",
+          "caption": "First walls"
+        },
+        {
+          "image": "/photos/barker-journal/2026-11-06-long-room.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Long interior view with framing on the concrete slab"
+        },
+        {
+          "image": "/photos/barker-journal/2026-11-06-interior-framing.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Roof trusses over the main room and a large opening to the yard"
+        }
+      ]
+    },
+    {
+      "title": "Sheathing and Roof",
+      "line": "The house is closed in and the roof goes on.",
+      "current": true,
+      "photos": [
+        {
+          "image": "/photos/barker-journal/2026-11-06-two-forms.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Two gabled forms of 19 Barker Court, framed and sheathed"
+        },
+        {
+          "image": "/photos/barker-journal/2026-11-06-side-gable.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Side elevation and sheathed gable at 19 Barker Court"
+        },
+        {
+          "image": "/photos/barker-journal/2026-11-06-roof-underlayment.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Front of 19 Barker Court with wall sheathing and roof underlayment",
+          "caption": "Roof underlayment"
+        }
+      ]
+    }
+  ]
+}

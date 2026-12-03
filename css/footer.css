@@ -75,3 +75,28 @@
     text-align: left;
   }
 }
+
+/* Footer links (same pages as the header nav) */
+.site-footer__nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: -8px 0 36px;
+}
+
+.site-footer__nav a {
+  font-family: var(--manrope);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mist);
+  transition: color var(--transition, 0.2s ease);
+}
+
+.site-footer__nav a:hover,
+.site-footer__nav a:focus-visible,
+.site-footer__nav a[aria-current="page"] {
+  color: var(--white);
+}
