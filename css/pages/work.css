@@ -1,5 +1,14 @@
 /* ─── Work Page ───────────────────────────────────────────────────────────── */
 
+/* The project description column moves independently of the standards list:
+   it sticks while the list scrolls past. When it is taller than the screen,
+   js/barker-sticky.js lowers its top so it scrolls until its last line is in
+   view and then holds there, so nothing is ever cut off. */
+.barker__intro {
+  position: sticky;
+  top: calc(var(--header-height) + 40px);
+}
+
 /* 19 Barker: the two renderings stacked in the project description column,
    between the title and the facts */
 .barker__intro h2 {
@@ -287,6 +296,10 @@
 @media (max-width: 900px) {
   .barker__layout {
     grid-template-columns: 1fr;
+  }
+
+  .barker__intro {
+    position: static;
   }
 
   .chapter__photos {
