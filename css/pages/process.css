@@ -13,16 +13,22 @@
   top: calc(var(--header-height) + 32px);
 }
 
+.sketch {
+  max-width: 280px;
+}
+
 .sketch__svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: calc(100vh - var(--header-height) - 140px);
   overflow: visible;
 }
 
+/* Default (reduced motion / no JS): the finished solid symbol */
 .sketch__line {
-  fill: none;
+  fill: var(--charcoal);
+  fill-opacity: 1;
+  transition: fill-opacity 0.6s var(--ease);
   stroke: var(--charcoal);
   stroke-width: 1.4;
   stroke-linecap: round;
@@ -41,6 +47,10 @@
   opacity: 0;
   transition: opacity 0.25s var(--ease);
 }
+
+/* While drawing: outline only; the fill fades in once the line completes */
+.js-phases .sketch__line { fill-opacity: 0; }
+.js-phases .sketch.is-complete .sketch__line { fill-opacity: 1; }
 
 .sketch.is-highlighting .sketch__line { opacity: 0.35; transition: opacity 0.25s var(--ease); }
 .sketch.is-highlighting .sketch__hl { opacity: 1; }
@@ -288,7 +298,10 @@
   /* Phones and narrow tablets: the drawing stacks above the cards */
   .phases__drawing {
     position: static;
-    max-width: 480px;
+  }
+
+  .sketch {
+    max-width: 200px;
   }
 
   .sketch__svg {

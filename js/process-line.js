@@ -1,14 +1,14 @@
 /* ─── Process: continuous line drawing ────────────────────────────────────────
-   One SVG path (never crossing itself) draws the ground, a tree and the house
-   forms as the visitor scrolls. Six .sketch__break circles mark where each
-   phase's part of the line ends, so a new drawing can replace the path
-   without code changes.
+   The scroll-drawn line traces the outline of the Stump symbol (one closed
+   path, so the pen never lifts) and finishes as the logo: once the stroke
+   completes, the fill fades in. The path length is split into six equal
+   segments, one per phase.
    - The stroke follows scroll position continuously and is eased toward its
      target every frame, so it never jumps, at any scroll speed.
    - Desktop: the drawing stays beside the phases; hovering a phase name
      highlights its part of the line.
    - Phones: the drawing sits above the phases and draws as it scrolls past.
-   - Reduced motion or no JS: the finished drawing. */
+   - Reduced motion or no JS: the finished solid symbol. */
 
 (function () {
   'use strict';
@@ -24,22 +24,10 @@
   var wide = window.matchMedia('(min-width: 901px)');
   var total = line.getTotalLength();
 
-  // Length along the path at each break point (nearest sample to the marker)
+  // Six equal segments along the path, one per phase
   function breakLengths() {
-    var marks = Array.prototype.slice.call(sketch.querySelectorAll('.sketch__break'));
-    var out = [], from = 0;
-    marks.forEach(function (m) {
-      var x = +m.getAttribute('cx'), y = +m.getAttribute('cy');
-      var best = from, bestD = Infinity;
-      for (var l = from; l <= total; l += 1) {
-        var p = line.getPointAtLength(l);
-        var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
-        if (d < bestD) { bestD = d; best = l; }
-      }
-      out.push(best);
-      from = best;
-    });
-    out[out.length - 1] = total;
+    var n = cards.length || 6, out = [];
+    for (var i = 1; i <= n; i++) out.push(total * i / n);
     return out;
   }
 
@@ -94,6 +82,7 @@
     current += diff * 0.14;                 // ease toward the target
     if (Math.abs(diff) < 0.4) current = t;
     line.style.strokeDashoffset = String(total - current);
+    sketch.classList.toggle('is-complete', current >= total - 0.5);
 
     var idx = -1;
     for (var i = 0; i < ends.length; i++) { if (current > segStart(i) + 0.5) idx = i; }
@@ -112,6 +101,7 @@
     line.style.strokeDasharray = total + ' ' + total;
     current = target();                     // start where the page already is
     line.style.strokeDashoffset = String(total - current);
+    sketch.classList.toggle('is-complete', current >= total - 0.5);
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
     request();
@@ -121,6 +111,7 @@
     document.documentElement.classList.remove('js-phases');
     line.style.strokeDasharray = '';
     line.style.strokeDashoffset = '';
+    sketch.classList.add('is-complete');
     setActive(-1);
     lastActive = -2;
     window.removeEventListener('scroll', request);

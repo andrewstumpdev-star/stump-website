@@ -21,6 +21,8 @@ Changes from Andrew's review of the PR #6 preview, for Work, Process and Studio.
 
 Remove every mention of "all-electric", "no gas line" and "exposed timber roof framing" anywhere on the site; none are true.
 
+**2b. Add the two 19 Barker renderings.** Place them at the top of the 19 Barker section, above the title, facts and standards list: side by side on desktop, stacked on phones, full content width. No captions, or one small "Rendering" label. Source files are in Google Drive › P\_012\_19 Barker Ct › 01 Drawings: IMG\_3102.PNG (file ID 1uxpJQ9gi5jGeaY46IKhCRms3LgbLds-E) and IMG\_3103.PNG (file ID 18Z\_EsLcHYV9RAPDeOV-QaNi2btjt7F\_U). If you can't reach Drive, ask Andrew to drop them into the repo. Export as web-size JPG or WebP (about 2400px wide), strip metadata, and name them barker-rendering-1 and barker-rendering-2.
+
 **3. Follow the Build grouped by phase.** Replace the dated feed with chapters in build order, for example Grading, Foundation, Framing, Sheathing and Roof (then later phases as they happen). Each chapter: a phase title, one short line, and 3–4 photos in order. Captions optional and short. Restructure data/follow-the-build.json into phases, each with title, line and photos; new weekly photo picks are added to the current phase. Use only phases that have real photos.
 
 **4. Completed Projects.**
@@ -33,7 +35,7 @@ Remove every mention of "all-electric", "no gas line" and "exposed timber roof f
 
 **1. Hero copy:** "How a project moves. Each phase ends with something clear in hand, and the intent, budget, and schedule carry forward unbroken from one phase to the next. Start where your project is, and continue when you're ready." Remove the intro line below it ("how a complete project moves from the first look at the property to the finished home").
 
-**2. Simplify the line drawing and fix the jump.** One continuous line that never crosses itself. It draws only the ground line, a tree and the house forms, then stops. Remove the arrows, dimension lines, details and the figure. It must look like a clean finished sketch at the end. It must draw smoothly at any scroll speed with no jumps; drive the stroke from scroll position with smoothing, not step changes per card. Six segments now, one per phase.
+**2. The line draws the Stump symbol.** Replace the house drawing: the scroll-drawn line now traces the outline of the Stump symbol and finishes as the logo. Source: assets/logos/v10/STUMP-Symbol-Charcoal.svg, which is a single closed path, so it draws as one continuous line that never lifts. Draw it in the same charcoal, thin stroke, no fill while drawing; when the stroke completes, fade the fill in so it lands as the solid symbol. Split the path length into six equal segments, one per phase, tied to scroll position with smoothing so it never jumps at any scroll speed. Keep it at a size where the outline reads clearly, not oversized. With reduced motion or no JavaScript, show the finished solid symbol.
 
 **3. Six phases, one structure.** Add Closeout as phase 6. Every phase uses the same layout as Understand: number and title as a clear header, the question, a paragraph on what happens (ending with why it matters for the next phase), then "Tools we use". Remove "Start here when…", "What you receive" and the "Carries forward" label from every phase. Add clearer visual separation between phases (more space or a thin rule).
 
@@ -57,8 +59,8 @@ Tool names avoid architectural phase labels on purpose; never use "architect" wo
 Studio becomes a short, personal page about Andrew and Hailey. Structure, top to bottom:
 
 1. **Header:** the same background header photo as every other page (it's missing on Studio now). Label "Studio".
-2. **Bathroom image:** the large bathroom window photo scrolls up below the header, slightly smaller than now, with the intro paragraph set beside or over it (readable on phones).
-3. **Who we are:** Andrew and Hailey, each with photo and bio, set over the Stump background image instead of horizontal bars. Readable text blocks; photos in circular or soft shapes. Stack on phones.
+2. **Bathroom image:** the large bathroom window photo scrolls up below the header, kept at its current large, blown-up size (Andrew likes it as is), with the intro paragraph set beside or over it (readable on phones).
+3. **Who we are:** Andrew and Hailey, each with photo and bio, set over the Stump background image instead of horizontal bars. No panels or boxes behind the text. Instead, lay one soft, even light wash over the background image across this whole section (a light overlay on the image itself, not boxes), just strong enough that charcoal text reads directly on it. Keep the image visible through the wash. Check contrast meets WCAG AA over the busiest part of the image at desktop and phone widths; strengthen the wash only as much as needed. Fix the photo alignment: each portrait lines up cleanly with the top of its bio block, the two pairs share the same grid and spacing, and the portraits keep their circular or soft shape. Stack on phones.
 4. **Credentials:** one quiet line: California General Contractor License #1142485 · Santa Cruz, California · Since 2017.
 5. **End:** "Have a property or project in mind? Let's talk." → Contact.
 
@@ -79,6 +81,16 @@ After graduating, he joined BARC Architecture, the family firm his father led fo
 **Hailey Barker, Co-Founder, Interior Design**
 
 "Hailey grew up as a competitive dancer in Southern California and came to the Bay Area to dance professionally, later teaching and choreographing. Dance gave her an eye for line, proportion, and movement that most people never learn to see. A calling to help people led her to a sociology degree from San Francisco State University and a credential from San Jose State University. She brings that same attention to how people move through and live in a space to her work at Stump, where she leads interior design and material selections, shaping how each home looks, feels, and comes together."
+
+## Homepage
+
+**"How a project moves" gets a sixth phase**, matching the Process page. Add after 05 Build:
+
+| # | Phase | What happens | Deliverable |
+| --- | --- | --- | --- |
+| 06 | Closeout | We hand over the finished building as it was intended, with a clear record of what was built. | As-built drawings, warranties, product information and a care guide. |
+
+Also update 05 Build so handover moves to Closeout: what happens = "Skilled crews and trades we trust build to the final detail."; deliverable = "Progress updates throughout."
 
 ## Also in this branch
 
