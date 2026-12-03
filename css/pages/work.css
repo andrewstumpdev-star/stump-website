@@ -1,37 +1,49 @@
 /* ─── Work Page ───────────────────────────────────────────────────────────── */
 
-/* 19 Barker renderings: side by side, full content width, above the facts */
+/* 19 Barker: title, then two small renderings side by side, above the facts */
+.barker__head h2 {
+  margin-bottom: 0;
+}
+
 .barker__renderings {
+  margin: clamp(20px, 2.5vw, 28px) 0 clamp(32px, 4vw, 48px);
+  max-width: 760px;
+}
+
+.barker__renderings[hidden] { display: none; }
+
+.barker__renderings-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(12px, 1.5vw, 20px);
-  margin-bottom: clamp(48px, 6vw, 88px);
+  gap: 12px;
+  align-items: start;
 }
 
-.barker__renderings figure {
-  margin: 0;
-}
-
+/* Both share one frame shape so the pair's edges line up (the two files
+   differ by about 2% in proportion; object-fit trims that sliver) */
 .barker__renderings img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1321 / 800;
+  object-fit: cover;
   display: block;
   background: var(--mist);
 }
 
-.barker__renderings-label {
-  grid-column: 1 / -1;
+/* Phones: two-up would be about 165px each, too small to read; stack */
+@media (max-width: 560px) {
+  .barker__renderings-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.barker__renderings figcaption {
+  margin-top: 10px;
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stone);
-}
-
-@media (max-width: 768px) {
-  .barker__renderings {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* 19 Barker Court + the standard */
@@ -45,10 +57,6 @@
 .barker__intro {
   position: sticky;
   top: calc(var(--header-height) + 40px);
-}
-
-.barker__intro h2 {
-  margin-bottom: 24px;
 }
 
 .barker__facts {

@@ -1,12 +1,14 @@
 /* ─── Process: continuous line drawing ────────────────────────────────────────
-   The scroll-drawn line traces the outline of the Stump symbol (one closed
-   path, so the pen never lifts) and finishes as the logo: once the stroke
-   completes, the fill fades in. The path length is split into six equal
-   segments, one per phase.
-   - The stroke follows scroll position continuously and is eased toward its
-     target every frame, so it never jumps, at any scroll speed.
-   - Desktop: the drawing stays beside the phases; hovering a phase name
-     highlights its part of the line.
+   The scroll-drawn line traces the Stump symbol from the top down. The outline
+   is drawn as two halves that start together at the top centre, travel down
+   the left and right sides at the same rate, and meet at the bottom centre;
+   the pen never lifts. When they meet, the solid fill fades in so the drawing
+   lands as the logo. Each half is split into six equal segments, one per
+   phase.
+   - Progress (0 to 1) follows scroll position continuously and is eased
+     toward its target every frame, so it never jumps, at any scroll speed.
+   - Desktop: the drawing stays centred beside the phases; hovering a phase
+     name highlights its part of the line.
    - Phones: the drawing sits above the phases and draws as it scrolls past.
    - Reduced motion or no JS: the finished solid symbol. */
 
@@ -15,34 +17,30 @@
 
   var root = document.querySelector('.phases');
   var sketch = root && root.querySelector('.sketch');
-  var line = sketch && sketch.querySelector('.sketch__line');
-  if (!line || !line.getTotalLength) return;
+  var lines = sketch ? Array.prototype.slice.call(sketch.querySelectorAll('.sketch__line')) : [];
+  if (!lines.length || !lines[0].getTotalLength) return;
 
   var cards = Array.prototype.slice.call(root.querySelectorAll('.phase'));
   var labels = Array.prototype.slice.call(root.querySelectorAll('.sketch__labels a'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 901px)');
-  var total = line.getTotalLength();
+  var n = cards.length || 6;
+  var lens = lines.map(function (l) { return l.getTotalLength(); });
 
-  // Six equal segments along the path, one per phase
-  function breakLengths() {
-    var n = cards.length || 6, out = [];
-    for (var i = 1; i <= n; i++) out.push(total * i / n);
-    return out;
-  }
-
-  var ends = breakLengths();
-  function segStart(i) { return i === 0 ? 0 : ends[i - 1]; }
-
-  // Highlight copy of the line, for hovering a phase name
-  var hl = line.cloneNode(false);
-  hl.setAttribute('class', 'sketch__hl');
-  line.parentNode.insertBefore(hl, line.nextSibling);
+  // Highlight copies of each half, for hovering a phase name
+  var hls = lines.map(function (l) {
+    var c = l.cloneNode(false);
+    c.setAttribute('class', 'sketch__hl');
+    l.parentNode.appendChild(c);
+    return c;
+  });
 
   function highlight(i) {
     if (i < 0) { sketch.classList.remove('is-highlighting'); return; }
-    var s = segStart(i), e = ends[i];
-    hl.style.strokeDasharray = '0 ' + s + ' ' + (e - s) + ' ' + total;
+    hls.forEach(function (h, k) {
+      var L = lens[k], s = L * i / n, e = L * (i + 1) / n;
+      h.style.strokeDasharray = '0 ' + s + ' ' + (e - s) + ' ' + L;
+    });
     sketch.classList.add('is-highlighting');
   }
 
@@ -53,25 +51,31 @@
 
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-  // Where the stroke should be, from scroll position (continuous, no steps)
+  // Where the drawing should be (0 to 1), from scroll position, with no steps
   function target() {
     var vh = window.innerHeight;
     if (!wide.matches) {
       var r = sketch.getBoundingClientRect();
-      return clamp01((vh * 0.9 - r.top) / (r.height + vh * 0.3)) * total;
+      return clamp01((vh * 0.9 - r.top) / (r.height + vh * 0.3));
     }
     var anchor = vh * 0.55;
-    var first = cards[0].getBoundingClientRect();
-    if (anchor <= first.top) return 0;
+    if (anchor <= cards[0].getBoundingClientRect().top) return 0;
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i].getBoundingClientRect();
-      var bottom = i < cards.length - 1 ? cards[i + 1].getBoundingClientRect().top : c.bottom;
+      // The last phase completes when the list's end reaches the bottom of the
+      // screen, so the fill lands while the drawing is still centred in view
+      var bottom = i < cards.length - 1 ? cards[i + 1].getBoundingClientRect().top
+                                        : Math.max(c.top + 120, c.bottom - (vh - anchor));
       if (anchor < bottom) {
-        var f = clamp01((anchor - c.top) / Math.max(1, bottom - c.top));
-        return segStart(i) + f * (ends[i] - segStart(i));
+        return (i + clamp01((anchor - c.top) / Math.max(1, bottom - c.top))) / n;
       }
     }
-    return total;
+    return 1;
+  }
+
+  function paint(p) {
+    lines.forEach(function (l, k) { l.style.strokeDashoffset = String(lens[k] * (1 - p)); });
+    sketch.classList.toggle('is-complete', p >= 0.999);
   }
 
   var current = 0, running = false, lastActive = -2;
@@ -80,12 +84,10 @@
     var t = target();
     var diff = t - current;
     current += diff * 0.14;                 // ease toward the target
-    if (Math.abs(diff) < 0.4) current = t;
-    line.style.strokeDashoffset = String(total - current);
-    sketch.classList.toggle('is-complete', current >= total - 0.5);
+    if (Math.abs(diff) < 0.0003) current = t;
+    paint(current);
 
-    var idx = -1;
-    for (var i = 0; i < ends.length; i++) { if (current > segStart(i) + 0.5) idx = i; }
+    var idx = current > 0.0005 ? Math.min(n - 1, Math.floor(current * n - 0.0005)) : -1;
     if (idx !== lastActive) { setActive(idx); lastActive = idx; }
 
     if (current !== t) window.requestAnimationFrame(frame);
@@ -98,10 +100,9 @@
 
   function enable() {
     document.documentElement.classList.add('js-phases');
-    line.style.strokeDasharray = total + ' ' + total;
+    lines.forEach(function (l, k) { l.style.strokeDasharray = lens[k] + ' ' + lens[k]; });
     current = target();                     // start where the page already is
-    line.style.strokeDashoffset = String(total - current);
-    sketch.classList.toggle('is-complete', current >= total - 0.5);
+    paint(current);
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
     request();
@@ -109,8 +110,7 @@
 
   function disable() {
     document.documentElement.classList.remove('js-phases');
-    line.style.strokeDasharray = '';
-    line.style.strokeDashoffset = '';
+    lines.forEach(function (l) { l.style.strokeDasharray = ''; l.style.strokeDashoffset = ''; });
     sketch.classList.add('is-complete');
     setActive(-1);
     lastActive = -2;

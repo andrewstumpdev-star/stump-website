@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/base.css?v=42">
   <link rel="stylesheet" href="css/nav.css?v=45">
   <link rel="stylesheet" href="css/footer.css?v=41">
-  <link rel="stylesheet" href="css/pages/work.css?v=45">
+  <link rel="stylesheet" href="css/pages/work.css?v=47">
 </head>
 <body>
 
@@ -66,18 +66,19 @@
 
     <!-- --- 19 Barker Court and the standard ------------------------------ -->
     <section class="section section--white-warm barker">
-      <!-- 19 Barker renderings (brief round 2, item 2b). Waiting on the files:
-           add photos/in-production/barker-rendering-1.webp and -2.webp (about
-           2400px wide, no metadata), then remove the comment markers below.
-      <div class="container barker__renderings">
-        <figure><img src="/photos/in-production/barker-rendering-1.webp" alt="Rendering of 19 Barker Court" width="2400" height="1600" loading="lazy"></figure>
-        <figure><img src="/photos/in-production/barker-rendering-2.webp" alt="Rendering of 19 Barker Court" width="2400" height="1600" loading="lazy"></figure>
-        <span class="barker__renderings-label">Rendering</span>
+      <div class="container barker__head fade-in">
+        <h2>19 Barker Court</h2>
+        <!-- Renderings: hidden automatically if a file is missing -->
+        <figure class="barker__renderings">
+          <div class="barker__renderings-pair">
+            <img src="/photos/in-production/barker-rendering-1.webp" alt="Rendering of 19 Barker Court" width="1321" height="800" loading="lazy" decoding="async" onerror="this.closest('.barker__renderings').hidden=true">
+            <img src="/photos/in-production/barker-rendering-2.webp" alt="Rendering of 19 Barker Court, second view" width="1312" height="815" loading="lazy" decoding="async" onerror="this.closest('.barker__renderings').hidden=true">
+          </div>
+          <figcaption>Renderings</figcaption>
+        </figure>
       </div>
-      -->
       <div class="container barker__layout">
         <div class="barker__intro fade-in">
-          <h2>19 Barker Court</h2>
           <ul class="barker__facts">
             <li>Live Oak, Santa Cruz</li>
             <li>2,532 SF</li>
