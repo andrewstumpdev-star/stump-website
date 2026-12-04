@@ -53,17 +53,9 @@
 /* Who we are: straight over the Stump background image with one even light
    wash across the whole section (no boxes). Charcoal text reads directly on it. */
 .team {
-  background-image:
-    linear-gradient(rgba(247,245,240,0.80), rgba(247,245,240,0.80)),
-    var(--bg-coastal-image);
-  background-size: cover;
-  background-position: center center;
-  background-attachment: fixed;
-}
-
-@supports (-webkit-touch-callout: none) {
-  /* iOS ignores fixed backgrounds; scroll with the section instead */
-  .team { background-attachment: scroll; }
+  /* Transparent apart from the wash, so the page's fixed background layer
+     (body::before) shows through on every browser */
+  background: rgba(247,245,240,0.80);
 }
 
 .team__eyebrow {

@@ -8,7 +8,10 @@
      toward its target every frame, so it never jumps, at any scroll speed.
    - Desktop: the drawing stays centred beside the phases; hovering a phase
      name highlights its part of the line.
-   - Phones: the drawing sits above the phases and draws as it scrolls past.
+   - Phones: a small symbol stays pinned in a slim band above the cards and
+     draws per phase exactly as on desktop, filling when the line closes.
+   - Narrow tablets: the drawing sits above the cards and draws as it
+     scrolls past.
    - Reduced motion or no JS: the finished solid symbol. */
 
 (function () {
@@ -22,7 +25,9 @@
   var cards = Array.prototype.slice.call(root.querySelectorAll('.phase'));
   var labels = Array.prototype.slice.call(root.querySelectorAll('.sketch__labels a'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var wide = window.matchMedia('(min-width: 901px)');
+  // Desktop and phones: the phase cards drive the drawing. Narrow tablets
+  // (769-900px) show it inline above the cards, drawn by its own progress.
+  var cardDriven = window.matchMedia('(min-width: 901px), (max-width: 768px)');
   var n = cards.length || 6;
   var lens = lines.map(function (l) { return l.getTotalLength(); });
 
@@ -53,7 +58,7 @@
   // Where the drawing should be (0 to 1), from scroll position, with no steps
   function target() {
     var vh = window.innerHeight;
-    if (!wide.matches) {
+    if (!cardDriven.matches) {
       var r = sketch.getBoundingClientRect();
       return clamp01((vh * 0.9 - r.top) / (r.height + vh * 0.3));
     }
