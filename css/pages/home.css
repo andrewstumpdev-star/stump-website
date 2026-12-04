@@ -17,7 +17,7 @@
   max-width: var(--max-width);
   width: 100%;
   margin: 0 auto;
-  padding: 0 var(--gutter) 120px;
+  padding: 0 var(--gutter) 72px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -74,14 +74,17 @@
   display: block;
 }
 
+/* Tagline: set larger, in two lines, at the bottom of the hero */
 .hero__sub {
+  margin-top: auto;
   font-family: var(--manrope);
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.85);
-  max-width: 540px;
-  margin-bottom: 16px;
+  font-weight: 300;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--white);
+  text-shadow: 0 1px 14px rgba(0,0,0,0.40);
+  margin-bottom: 0;
 }
 
 .hero__hook {
@@ -497,7 +500,11 @@
   }
 
   .hero__content {
-    padding-bottom: 80px;
+    padding-bottom: 48px;
+  }
+
+  .hero__sub {
+    font-size: clamp(18px, 5.2vw, 24px);
   }
 
   .hero__brand {
