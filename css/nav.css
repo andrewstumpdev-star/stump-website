@@ -6,11 +6,30 @@
   left: 0;
   right: 0;
   z-index: 100;
+  isolation: isolate;
+}
+
+/* The header shows the same coastal image as the page's fixed layer
+   (body::before in base.css): a viewport-sized copy at the same size and
+   position, clipped to the header's height. It uses clip-path rather than
+   overflow so the homepage logo can still travel below the header while it
+   docks. Because the header is fixed at the top of the viewport, the two line
+   up as one continuous image on every browser, including iOS, which ignores
+   background-attachment: fixed. Keep these values in step with body::before. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
   background-image: var(--bg-coastal-image);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  clip-path: inset(0 0 calc(100% - var(--header-height)) 0);
+  pointer-events: none;
 }
 
 /* ─── Navigation ───────────────────────────────────────────────────────────── */

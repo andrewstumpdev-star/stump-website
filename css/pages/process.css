@@ -326,7 +326,45 @@
   }
 }
 
+/* Phones: a slim band with a small symbol (and the current phase name) stays
+   pinned under the header while the six phase cards scroll beneath it. The
+   cards draw it segment by segment, exactly as on desktop; the band un-sticks
+   once phase 06 has passed (sticky inside .phases__layout). */
 @media (max-width: 768px) {
+  .phases__drawing {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+    margin: 0 calc(var(--gutter) * -1) 0;
+    padding: 12px var(--gutter);
+    background: var(--white-warm);
+    border-bottom: 1px solid rgba(27,27,27,0.10);
+  }
+
+  .sketch {
+    width: 96px;
+    max-width: 96px;
+    flex: 0 0 auto;
+  }
+
+  /* Only the active phase's name shows in the band */
+  .sketch__labels {
+    margin: 0;
+    width: 104px;
+    flex: 0 0 auto;
+  }
+
+  .sketch__labels li { display: none; }
+  .sketch__labels li:has(a.is-active) { display: block; }
+
+  /* Cards scroll to just under the band */
+  .phase {
+    scroll-margin-top: calc(var(--header-height) + 136px);
+  }
+
   .phase__body {
     padding-left: 0;
   }

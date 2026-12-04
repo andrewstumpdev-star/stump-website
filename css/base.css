@@ -25,7 +25,9 @@ body {
   padding-top: var(--header-height);
 }
 
-/* Layer 1 — fixed coastal photo behind everything */
+/* Layer 1 — the one fixed coastal photo behind everything. Page heroes and
+   the Studio team section are transparent so it shows through; the header
+   shows a clipped copy at the same size and position (see nav.css). */
 body::before {
   content: '';
   position: fixed;
